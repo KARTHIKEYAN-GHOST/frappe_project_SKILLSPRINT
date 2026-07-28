@@ -1,0 +1,38 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2026-07-24 10:20:03.639050",
+ "disable_prepared_report_automation": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "doctype_to_sync": [],
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "letter_head": null,
+ "modified": "2026-07-24 10:20:03.639050",
+ "modified_by": "Administrator",
+ "module": "SkillSprint",
+ "name": "Challenge Summary",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "query": "SELECT\n\nc.name AS \"Challenge:Link/Challenge:220\",\n\nc.start_date AS \"Start Date:Date:120\",\n\nc.end_date AS \"End Date:Date:120\",\n\nc.status AS \"Status:Data:120\",\n\nc.total_marks AS \"Total Marks:Int:120\",\n\nCOUNT(ps.name) AS \"Participants:Int:120\"\n\nFROM `tabChallenge` c\n\nLEFT JOIN `tabParticipant Submission` ps\n\nON ps.challenge = c.name\n\nGROUP BY c.name\n\nORDER BY c.start_date DESC;",
+ "ref_doctype": "Challenge",
+ "report_name": "Challenge Summary",
+ "report_type": "Query Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Participant"
+  },
+  {
+   "role": "Evaluator"
+  }
+ ],
+ "snapshot_report": 0,
+ "timeout": 0
+}

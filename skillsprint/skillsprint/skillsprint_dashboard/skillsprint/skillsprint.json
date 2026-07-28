@@ -1,0 +1,44 @@
+{
+ "cards": [
+  {
+   "card": "Total Challenges"
+  },
+  {
+   "card": "Open Challenges"
+  },
+  {
+   "card": "Total Participants"
+  },
+  {
+   "card": "Pass Count"
+  },
+  {
+   "card": "Fail Count"
+  },
+  {
+   "card": "Completed Evaluations"
+  }
+ ],
+ "charts": [
+  {
+   "chart": "Challenge-wise Participant",
+   "width": "Half"
+  },
+  {
+   "chart": "Result Chart",
+   "width": "Half"
+  }
+ ],
+ "creation": "2026-07-24 14:50:41.726968",
+ "dashboard_name": "SkillSprint",
+ "docstatus": 0,
+ "doctype": "Dashboard",
+ "idx": 0,
+ "is_default": 1,
+ "is_standard": 1,
+ "modified": "2026-07-28 11:24:58.278336",
+ "modified_by": "Administrator",
+ "module": "SkillSprint",
+ "name": "SkillSprint",
+ "owner": "Administrator"
+}
