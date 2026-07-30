@@ -2,7 +2,7 @@
  "actions": [],
  "allow_bulk_edit": 1,
  "allow_rename": 1,
- "autoname": "field:full_name",
+ "autoname": "EVAL-.####",
  "creation": "2026-07-27 14:59:29.367616",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -45,11 +45,11 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-07-27 15:04:00.235942",
+ "modified": "2026-07-30 11:43:48.875905",
  "modified_by": "Administrator",
  "module": "SkillSprint",
  "name": "Evaluator",
- "naming_rule": "By fieldname",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {

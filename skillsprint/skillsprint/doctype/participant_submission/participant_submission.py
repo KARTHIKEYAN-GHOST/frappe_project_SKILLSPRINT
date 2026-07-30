@@ -381,6 +381,7 @@ def get_challenge_questions(challenge):
     return [
         {
             "question": row.question,
+            "mm" : row.maximum_marks
         }
         for row in challenge.questions
     ]

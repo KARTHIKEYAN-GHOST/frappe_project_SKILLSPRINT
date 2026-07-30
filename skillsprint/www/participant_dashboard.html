@@ -1,0 +1,137 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+
+<div class="container py-5">
+
+    <h2 class="mb-4">
+        Welcome {{ participant.full_name }}
+    </h2>
+
+    <div class="card mb-5">
+
+        <div class="card-header">
+
+            <strong>
+                Profile
+            </strong>
+
+        </div>
+
+        <div class="card-body">
+
+            <p><b>Email :</b> {{ participant.email }}</p>
+
+            <p><b>Telegram ID :</b> {{ participant.telegram_id }}</p>
+
+        </div>
+
+    </div>
+
+    <h3 class="mb-3">
+
+        Available Challenges
+
+    </h3>
+
+    <table class="table table-bordered">
+
+        <thead>
+
+            <tr>
+
+                <th>Challenge</th>
+
+                <th>Start</th>
+
+                <th>End</th>
+
+                <th></th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for challenge in open_challenges %}
+
+            <tr>
+
+                <td>{{ challenge.challenge_name }}</td>
+
+                <td>{{ challenge.start_date }}</td>
+
+                <td>{{ challenge.end_date }}</td>
+
+                <td>
+
+                    <a
+                        href="/challenge/{{ challenge.name }}"
+                        class="btn btn-primary btn-sm">
+
+                        Attempt
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <hr class="my-5">
+
+    <h3>
+
+        My Submissions
+
+    </h3>
+
+    <table class="table table-striped">
+
+        <thead>
+
+            <tr>
+
+                <th>Challenge</th>
+
+                <th>Stage</th>
+
+                <th>Score</th>
+
+                <th>Result</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for submission in submissions %}
+
+            <tr>
+
+                <td>{{ submission.challenge }}</td>
+
+                <td>{{ submission.stage }}</td>
+
+                <td>{{ submission.total_score }}</td>
+
+                <td>{{ submission.result_status }}</td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

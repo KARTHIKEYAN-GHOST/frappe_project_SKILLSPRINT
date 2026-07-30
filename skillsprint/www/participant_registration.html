@@ -1,0 +1,122 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+
+<div class="container mt-5" style="max-width:700px;">
+
+    <h2 class="mb-4">Participant Registration</h2>
+
+    <form id="participant-form">
+
+        <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input
+                type="text"
+                id="full_name"
+                class="form-control"
+                required
+            >
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">E mail</label>
+            <input
+                type="email"
+                id="email"
+                class="form-control"
+                required
+            >
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Telegram ID</label>
+            <input
+                type="text"
+                id="telegram_id"
+                class="form-control"
+                required
+            >
+
+            <small>Your Result will be sent to your Telegram ID When Published</small>
+        </div>
+
+        <div class=""mb-3>
+            <label class="form-label">Password</label>
+            <input 
+                type="password"
+                id="password"
+                class="form-control"
+                required
+            >
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Confirm Password</label>
+            <input
+                type="password"
+                id="confirm_password"
+                class="form-control"
+                required
+            >
+        </div>
+
+        <button
+            type="submit"
+            class="btn btn-primary">
+            Register
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+document.getElementById("participant-form").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    frappe.call({
+
+        method:
+        "skillsprint.api.register_participant",
+
+        args:{
+            full_name:
+                document.getElementById("full_name").value,
+
+            email:
+                document.getElementById("email").value,
+
+            telegram_id:
+                document.getElementById("telegram_id").value,
+
+            phone_number:
+                document.getElementById("phone_number").value,
+
+            password:
+                document.getElementById("password").value,
+
+            confirm_password:
+                document.getElementById("confirm_password").value
+        },
+
+        freeze:true,
+
+        callback:function(r){
+
+            if(r.message){
+
+                window.location.href="/participant-dashboard";
+
+            }
+
+        }
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

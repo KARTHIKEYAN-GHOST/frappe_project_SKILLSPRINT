@@ -16,14 +16,13 @@ frappe.ui.form.on("Participant Submission", {
         if (!frm.is_new()) {
             return;
         }
+        frm.clear_table("answers");
+        frm.refresh_field("answers");
 
         if (!frm.doc.challenge) {
-            frm.clear_table("answers");
-            frm.refresh_field("answers");
             return;
         }
 
-        frm.clear_table("answers");
 
         frappe.call({
 
@@ -46,10 +45,10 @@ frappe.ui.form.on("Participant Submission", {
                 r.message.forEach(function (question) {
 
                     let row = frm.add_child("answers");
-
                     row.question = question.question;
                     row.answer = "";
                     row.mark = null;
+                    row.maximum_marks = question.mm;
 
                 });
 
@@ -83,9 +82,8 @@ function set_grid_permissions(frm) {
         frappe.user.has_role("Evaluator");
 
     const is_manager =
-        frappe.user.has_role("System Manager");
+        frappe.user.has_role("System Manager") || frappe.user.has_role("Administrator");
 
-    // Always readonly
 
     grid.update_docfield_property(
         "question",
