@@ -11,7 +11,8 @@
   "user",
   "full_name",
   "email",
-  "telegram_id"
+  "telegram_id",
+  "telegram_connected"
  ],
  "fields": [
   {
@@ -47,12 +48,18 @@
    "fieldname": "participant_details_section",
    "fieldtype": "Section Break",
    "label": "Participant Details"
+  },
+  {
+   "default": "0",
+   "fieldname": "telegram_connected",
+   "fieldtype": "Check",
+   "label": "Telegram Connected"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-07-30 15:04:37.499576",
+ "modified": "2026-08-01 21:00:22.890645",
  "modified_by": "Administrator",
  "module": "SkillSprint",
  "name": "Participant",

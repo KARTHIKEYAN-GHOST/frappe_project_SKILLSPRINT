@@ -3,135 +3,143 @@
 {% block page_content %}
 
 <div class="container py-5">
-
     <h2 class="mb-4">
         Welcome {{ participant.full_name }}
     </h2>
-
     <div class="card mb-5">
-
         <div class="card-header">
-
-            <strong>
-                Profile
-            </strong>
-
+            <strong>Profile</strong>
         </div>
-
         <div class="card-body">
-
             <p><b>Email :</b> {{ participant.email }}</p>
-
             <p><b>Telegram ID :</b> {{ participant.telegram_id }}</p>
-
         </div>
-
     </div>
-
     <h3 class="mb-3">
-
         Available Challenges
-
     </h3>
-
     <table class="table table-bordered">
-
         <thead>
-
             <tr>
-
                 <th>Challenge</th>
-
                 <th>Start</th>
-
                 <th>End</th>
-
                 <th></th>
-
             </tr>
-
         </thead>
-
         <tbody>
-
         {% for challenge in open_challenges %}
-
             <tr>
-
                 <td>{{ challenge.challenge_name }}</td>
-
                 <td>{{ challenge.start_date }}</td>
-
                 <td>{{ challenge.end_date }}</td>
-
                 <td>
-
                     <a
-                        href="/challenge/{{ challenge.name }}"
+                        href="/challenge?name={{ challenge.name }}"
                         class="btn btn-primary btn-sm">
-
-                        Attempt
-
+                        View Challenge
                     </a>
-
                 </td>
-
             </tr>
-
         {% endfor %}
-
         </tbody>
-
     </table>
-
     <hr class="my-5">
-
-    <h3>
-
+    <h3 class="mb-3">
         My Submissions
-
     </h3>
-
-    <table class="table table-striped">
-
+    {% if submissions %}
+    <table class="table table-bordered">
         <thead>
-
             <tr>
-
                 <th>Challenge</th>
-
                 <th>Stage</th>
-
-                <th>Score</th>
-
-                <th>Result</th>
-
+                <th>Total Score</th>
             </tr>
-
         </thead>
-
         <tbody>
-
-        {% for submission in submissions %}
-
+        {% for row in submissions %}
             <tr>
-
-                <td>{{ submission.challenge }}</td>
-
-                <td>{{ submission.stage }}</td>
-
-                <td>{{ submission.total_score }}</td>
-
-                <td>{{ submission.result_status }}</td>
-
+                <td>{{ row.challenge }}</td>
+                <td>{{ row.stage }}</td>
+                <td>{{ row.total_score }}</td>
             </tr>
-
         {% endfor %}
-
         </tbody>
-
     </table>
-
+    {% else %}
+    <div class="alert alert-info">
+        You haven't submitted any challenge.
+    </div>
+    {% endif %}
+    <hr class="my-5">
+    <h3 class="mb-3">
+        My Results
+    </h3>
+    {% if results %}
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Challenge</th>
+                <th>Total Score</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for row in results %}
+            <tr>
+                <td>{{ row.challenge }}</td>
+                <td>{{ row.total_score }}</td>
+                <td>
+                    <a
+                        href="/view_result?submission={{ row.name }}"
+                        class="btn btn-success btn-sm">
+                        View Result
+                    </a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="alert alert-warning">
+        No published results available.
+    </div>
+    {% endif %}
+    <hr class="my-5">
+    <h3 class="mb-3">
+        Published Leaderboards
+    </h3>
+    {% if published_challenges %}
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Challenge</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for challenge in published_challenges %}
+            <tr>
+                <td>
+                    {{ challenge.challenge_name }}
+                </td>
+                <td width="180">
+                    <a
+                        href="/published_results?challenge={{ challenge.name }}"
+                        class="btn btn-dark btn-sm">
+                        View Leaderboard
+                    </a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="alert alert-secondary">
+        No published challenges yet.
+    </div>
+    {% endif %}
 </div>
 
 {% endblock %}

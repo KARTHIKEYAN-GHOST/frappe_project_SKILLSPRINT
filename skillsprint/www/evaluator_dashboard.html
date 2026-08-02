@@ -1,0 +1,58 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+
+<div class="container py-5">
+    <h2 class="mb-4">
+        Welcome {{ evaluator.full_name }}
+    </h2>
+    <div class="card shadow">
+        <div class="card-header">
+            <h4 class="mb-0">
+                Assigned Evaluations
+            </h4>
+        </div>
+        <div class="card-body">
+            {% if assignments %}
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Challenge</th>
+                        <th>Participant</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for row in assignments %}
+                    <tr>
+                        <td>
+                            {{ row.challenge }}
+                        </td>
+                        <td>
+                            {{ row.participant }}
+                        </td>
+                        <td>
+                            {{ row.status }}
+                        </td>
+                        <td>
+                            <a
+                                href="/evaluate_submission?submission={{ row.submission }}"
+                                class="btn btn-primary btn-sm">
+                                Evaluate
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+                <div class="alert alert-info">
+                    No submissions have been assigned yet.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

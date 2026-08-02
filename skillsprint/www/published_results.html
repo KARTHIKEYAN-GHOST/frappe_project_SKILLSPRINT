@@ -1,0 +1,131 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+
+<div class="container py-5">
+
+    <h2 class="mb-4">
+        {{ challenge.challenge_name }}
+    </h2>
+
+    <div class="row mb-4">
+
+        <div class="col-md-3">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h6>Total Participants</h6>
+                    <h3>{{ total_participants }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h6>Highest Score</h6>
+                    <h3>{{ highest_score }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h6>Average Score</h6>
+                    <h3>{{ average_score }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow text-center">
+                <div class="card-body">
+                    <h6>Lowest Score</h6>
+                    <h3>{{ lowest_score }}</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow">
+
+        <div class="card-header">
+
+            <h4 class="mb-0">
+                Leaderboard
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if leaderboard %}
+
+            <table class="table table-bordered table-hover">
+
+                <thead>
+
+                    <tr>
+                        <th>Rank</th>
+                        <th>Participant</th>
+                        <th>Total Score</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for row in leaderboard %}
+
+                    <tr>
+
+                        <td>
+                            {{ row.rank }}
+                        </td>
+
+                        <td>
+                            {{ row.participant_name }}
+                        </td>
+
+                        <td>
+                            {{ row.total_score }}
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="alert alert-info">
+
+                Results have not been published yet.
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="mt-4">
+
+                <a
+                    href="/participant_dashboard"
+                    class="btn btn-primary">
+
+                    Back to Dashboard
+
+                </a>
+
+            </div>
+
+</div>
+
+{% endblock %}

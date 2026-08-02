@@ -7,18 +7,114 @@ def get_context(context):
         frappe.local.flags.redirect_location = "/participant_login"
         raise frappe.Redirect
 
-    participant = frappe.db.exists("Participant",{"user": frappe.session.user})
+    participant_name = frappe.db.exists(
+        "Participant",
+        {
+            "user": frappe.session.user
+        }
+    )
 
-    if not participant:
+    if not participant_name:
         frappe.local.flags.redirect_location = "/participant_registration"
         raise frappe.Redirect
 
-    participant = frappe.get_doc("Participant", participant)
+    participant = frappe.get_doc(
+        "Participant",
+        participant_name
+    )
 
     context.participant = participant
 
-    context.open_challenges = frappe.get_all("Challenge", filters={"status": "Open"}, fields=["name", "challenge_name", "start_date", "end_date"])
+    context.open_challenges = frappe.get_all(
+        "Challenge",
+        filters={
+            "status": "Open"
+        },
+        fields=[
+            "name",
+            "challenge_name",
+            "start_date",
+            "end_date"
+        ]
+    )
 
-    context.submissions = frappe.get_all("Participant Submission", filters={"participant": participant.name}, fields=["name", "challenge", "stage", "total_score", "result_status"])
+    submissions = frappe.get_all(
+        "Participant Submission",
+        filters={
+            "participant": participant.name
+        },
+        fields=[
+            "name",
+            "challenge",
+            "stage",
+            "total_score"
+        ],
+        order_by="creation desc"
+    )
+
+    for row in submissions:
+
+        challenge = frappe.get_doc(
+            "Challenge",
+            row.challenge
+        )
+
+        row.challenge = challenge.challenge_name
+
+    context.submissions = submissions
+
+    results = []
+
+    all_submissions = frappe.get_all(
+        "Participant Submission",
+        filters={
+            "participant": participant.name
+        },
+        fields=[
+            "name",
+            "challenge",
+            "total_score",
+            "stage"
+        ],
+        order_by="creation desc"
+    )
+
+    for row in all_submissions:
+
+        challenge = frappe.get_doc(
+            "Challenge",
+            row.challenge
+        )
+
+        if challenge.status == "Published":
+
+            results.append({
+
+                "name": row.name,
+
+                "challenge": challenge.challenge_name,
+
+                "challenge_id": challenge.name,
+
+                "total_score": row.total_score
+
+            })
+
+    context.results = results
+
+    context.published_challenges = frappe.get_all(
+
+        "Challenge",
+
+        filters={
+            "status": "Published"
+        },
+
+        fields=[
+            "name",
+            "challenge_name"
+        ]
+
+    )
 
     return context

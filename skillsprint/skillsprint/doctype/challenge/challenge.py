@@ -8,44 +8,64 @@ from frappe.utils import getdate, today
 
 class Challenge(Document):
 
-	def validate(self):
+    def validate(self):
 
-		self.validate_dates()
+        self.validate_dates()
+        self.calculate_total_marks()
+        self.validate_publish()
+        self.update_status()
 
-		self.calculate_total_marks()
+    def validate_dates(self):
 
-		self.update_status()
+        if not self.start_date or not self.end_date:
+            return
 
-	def validate_dates(self):
+        if getdate(self.start_date) > getdate(self.end_date):
+            frappe.throw("Start Date cannot be after End Date.")
 
-		if not self.start_date or not self.end_date:
-			return
+    def calculate_total_marks(self):
 
-		if getdate(self.start_date) > getdate(self.end_date):
-			frappe.throw("Start Date cannot be after End Date.")
+        self.total_marks = sum(row.maximum_marks or 0 for row in self.questions)
 
-	def calculate_total_marks(self):
+    def validate_publish(self):
 
-		self.total_marks = sum(
-			row.maximum_marks or 0
-			for row in self.questions
-		)
+        if self.status != "Published":
+            return
 
-	def update_status(self):
+        submissions = frappe.get_all("Participant Submission", filters={"challenge": self.name}, fields=["name", "stage"])
 
-		if not self.start_date or not self.end_date:
-			return
+        if not submissions:
+            frappe.throw("This challenge has no submissions. It cannot be published.")
 
-		current = getdate(today())
-		start = getdate(self.start_date)
-		end = getdate(self.end_date)
+        incomplete = [
+            s.name
+            for s in submissions
+            if s.stage != "Completed"
+        ]
 
-		if current < start:
-			self.status = "Draft"
+        if incomplete:
+            frappe.throw("Results cannot be published because all submissions have not been evaluated yet.")
 
-		elif start <= current <= end:
-			self.status = "Open"
+    def update_status(self):
 
-		else:
-			self.status = "Closed"
- 
+        if self.status == "Published":
+            return
+
+        if not self.start_date or not self.end_date:
+            return
+
+        current = getdate(today())
+        start = getdate(self.start_date)
+        end = getdate(self.end_date)
+
+        if current < start:
+
+            self.status = "Draft"
+
+        elif start <= current <= end:
+
+            self.status = "Open"
+
+        else:
+
+            self.status = "Closed"

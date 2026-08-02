@@ -31,7 +31,7 @@
         <div class="mb-3">
             <label class="form-label">Telegram ID</label>
             <input
-                type="text"
+                type="number"
                 id="telegram_id"
                 class="form-control"
                 required
@@ -60,13 +60,20 @@
             >
         </div>
 
+
         <button
             type="submit"
             class="btn btn-primary">
             Register
         </button>
-
     </form>
+
+    <div class="text-center">
+            Already having an Account?
+        <a href="/participant_login">
+            Login Here
+        </a>
+    </div>
 
 </div>
 
@@ -90,10 +97,7 @@ document.getElementById("participant-form").addEventListener("submit", function(
 
             telegram_id:
                 document.getElementById("telegram_id").value,
-
-            phone_number:
-                document.getElementById("phone_number").value,
-
+                
             password:
                 document.getElementById("password").value,
 
@@ -107,7 +111,7 @@ document.getElementById("participant-form").addEventListener("submit", function(
 
             if(r.message){
 
-                window.location.href="/participant-dashboard";
+                window.location.href="/participant_dashboard";
 
             }
 

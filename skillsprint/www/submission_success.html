@@ -1,0 +1,35 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-body text-center p-5">
+                    <h1 class="text-success mb-4">
+                        Challenge Submitted Successfully
+                    </h1>
+                    <p class="lead">
+                        Your submission has been received successfully.
+                    </p>
+                    <p class="text-muted">
+                        Your answers have been sent for evaluation.
+                        <br><br>
+                        Once the administrator publishes the results,
+                        you can view your score from your dashboard and
+                        you will also receive a Telegram notification.
+                    </p>
+                    <hr>
+                    <a
+                        href="/participant_dashboard"
+                        class="btn btn-primary btn-lg">
+                        Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

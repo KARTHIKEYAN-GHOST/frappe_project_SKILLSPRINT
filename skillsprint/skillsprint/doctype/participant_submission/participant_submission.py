@@ -118,6 +118,9 @@ class ParticipantSubmission(Document):
         if challenge.status != "Open":
             frappe.throw("This challenge is not open.")
 
+        if challenge.status == "Published":
+            frappe.throw("This challenge result is Published.")
+
         if today < start_date:
             frappe.throw("This challenge has not started yet.")
 
