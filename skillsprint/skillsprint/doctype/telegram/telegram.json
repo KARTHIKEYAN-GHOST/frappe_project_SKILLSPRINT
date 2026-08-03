@@ -8,7 +8,8 @@
  "field_order": [
   "telegram_section",
   "bot_token",
-  "bot_username"
+  "bot_username",
+  "enable"
  ],
  "fields": [
   {
@@ -29,13 +30,19 @@
    "fieldname": "telegram_section",
    "fieldtype": "Section Break",
    "label": "Telegram"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable",
+   "fieldtype": "Check",
+   "label": "Enable"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-08-01 20:53:32.044364",
+ "modified": "2026-08-02 19:44:39.876155",
  "modified_by": "Administrator",
  "module": "SkillSprint",
  "name": "Telegram",

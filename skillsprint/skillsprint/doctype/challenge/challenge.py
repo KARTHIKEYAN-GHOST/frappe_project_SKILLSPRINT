@@ -4,6 +4,7 @@
 import frappe
 from frappe.model.document import Document
 from frappe.utils import getdate, today
+from skillsprint.utils.telegram import notify_challenge_published
 
 
 class Challenge(Document):
@@ -12,8 +13,13 @@ class Challenge(Document):
 
         self.validate_dates()
         self.calculate_total_marks()
-        self.validate_publish()
         self.update_status()
+        self.validate_publish()
+
+    def on_update(self):
+
+        if (self.status == "Published" and self.has_value_changed("status")):
+            notify_challenge_published(self)
 
     def validate_dates(self):
 
@@ -25,33 +31,17 @@ class Challenge(Document):
 
     def calculate_total_marks(self):
 
-        self.total_marks = sum(row.maximum_marks or 0 for row in self.questions)
-
-    def validate_publish(self):
-
-        if self.status != "Published":
-            return
-
-        submissions = frappe.get_all("Participant Submission", filters={"challenge": self.name}, fields=["name", "stage"])
-
-        if not submissions:
-            frappe.throw("This challenge has no submissions. It cannot be published.")
-
-        incomplete = [
-            s.name
-            for s in submissions
-            if s.stage != "Completed"
-        ]
-
-        if incomplete:
-            frappe.throw("Results cannot be published because all submissions have not been evaluated yet.")
+        self.total_marks = sum(
+            row.maximum_marks or 0
+            for row in self.questions
+        )
 
     def update_status(self):
 
-        if self.status == "Published":
+        if not self.start_date or not self.end_date:
             return
 
-        if not self.start_date or not self.end_date:
+        if self.status == "Published":
             return
 
         current = getdate(today())
@@ -69,3 +59,33 @@ class Challenge(Document):
         else:
 
             self.status = "Closed"
+
+    def validate_publish(self):
+
+        if self.status != "Published":
+            return
+
+        submissions = frappe.get_all(
+            "Participant Submission",
+            filters={
+                "challenge": self.name
+            },
+            fields=["name", "stage"]
+        )
+
+        if not submissions:
+            frappe.throw(
+                "No submissions found for this challenge."
+            )
+
+        incomplete = [
+            s.name
+            for s in submissions
+            if s.stage != "Completed"
+        ]
+
+        if incomplete:
+
+            frappe.throw(
+                "All submissions must be evaluated before publishing results."
+            )
