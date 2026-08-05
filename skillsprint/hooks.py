@@ -265,11 +265,9 @@ permission_query_conditions = {
 }
 
 scheduler_events={
-    "cron": {
-        "* * * * *": [
+    "daily": [
             "skillsprint.utils.scheduler.update_challenge_status"
         ]
-    }
 }
 
 fixtures = [
