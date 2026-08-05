@@ -263,3 +263,29 @@ permission_query_conditions = {
     "Evaluation Assignment":
         "skillsprint.permissions.evaluation_assignment_query"
 }
+
+scheduler_events={
+    "cron": {
+        "* * * * *": [
+            "skillsprint.utils.scheduler.update_challenge_status"
+        ]
+    }
+}
+
+fixtures = [
+    {
+        "dt" : "Custom Field",
+        "filters" : [["name", "in", ['Notification Log-custom_telegram_id', 'Notification Log-custom_participant']]]
+    }
+]
+
+doc_events = {
+
+    "Notification Log": {
+
+        "after_insert":
+            "skillsprint.events.notification.after_notification"
+
+    }
+
+}

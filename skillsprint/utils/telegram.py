@@ -50,52 +50,52 @@ def send_message(chat_id, message):
         return False
 
 
-def notify_challenge_published(challenge):
+# def notify_challenge_published(challenge):
 
-    submissions = frappe.get_all(
-        "Participant Submission",
-        filters={
-            "challenge": challenge.name
-        },
-        fields=[
-            "name",
-            "participant",
-            "total_score"
-        ]
-    )
+#     submissions = frappe.get_all(
+#         "Participant Submission",
+#         filters={
+#             "challenge": challenge.name
+#         },
+#         fields=[
+#             "name",
+#             "participant",
+#             "total_score"
+#         ]
+#     )
 
-    for row in submissions:
+#     for row in submissions:
 
-        participant = frappe.get_doc(
-            "Participant",
-            row.participant
-        )
+#         participant = frappe.get_doc(
+#             "Participant",
+#             row.participant
+#         )
 
-        if not participant.telegram_id:
-            continue
+#         if not participant.telegram_id:
+#             continue
 
-        message = (
-            "SkillSprint Result Published\n\n"
-            f"Hello {participant.full_name},\n\n"
-            f"Challenge : {challenge.challenge_name}\n"
-            f"Score : {row.total_score} / {challenge.total_marks}\n\n"
-            "Your evaluation has been completed and Results were Published.\n"
-            "Congratulations and thank you for participating!"
-        )
+#         message = (
+#             "SkillSprint Result Published\n\n"
+#             f"Hello {participant.full_name},\n\n"
+#             f"Challenge : {challenge.challenge_name}\n"
+#             f"Score : {row.total_score} / {challenge.total_marks}\n\n"
+#             "Your evaluation has been completed and Results were Published.\n"
+#             "Congratulations and thank you for participating!"
+#         )
 
-        success = send_message(
-            participant.telegram_id,
-            message
-        )
+#         success = send_message(
+#             participant.telegram_id,
+#             message
+#         )
 
-        if success:
+#         if success:
 
-            frappe.logger().info(
-                f"Telegram sent to {participant.full_name}"
-            )
+#             frappe.logger().info(
+#                 f"Telegram sent to {participant.full_name}"
+#             )
 
-        else:
+#         else:
 
-            frappe.logger().error(
-                f"Telegram failed for {participant.full_name}"
-            )
+#             frappe.logger().error(
+#                 f"Telegram failed for {participant.full_name}"
+#             )

@@ -47,15 +47,9 @@ def get_context(context):
 
     for row in submission.answers:
 
-        question_text = frappe.db.get_value(
-            "Challenge Question",
-            row.question,
-            "question"
-        )
-
         answers.append({
 
-            "question": question_text,
+            "question": row.question,
 
             "answer": row.answer,
 

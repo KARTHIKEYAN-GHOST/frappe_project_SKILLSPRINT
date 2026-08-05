@@ -4,7 +4,7 @@
 import frappe
 from frappe.model.document import Document
 from frappe.utils import getdate, today
-from skillsprint.utils.telegram import notify_challenge_published
+from skillsprint.utils.notification import create_result_notifications
 
 
 class Challenge(Document):
@@ -19,8 +19,8 @@ class Challenge(Document):
     def on_update(self):
 
         if (self.status == "Published" and self.has_value_changed("status")):
-            notify_challenge_published(self)
-
+            create_result_notifications(self)
+    
     def validate_dates(self):
 
         if not self.start_date or not self.end_date:

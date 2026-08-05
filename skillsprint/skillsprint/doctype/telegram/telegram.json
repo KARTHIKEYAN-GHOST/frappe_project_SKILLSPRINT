@@ -14,7 +14,7 @@
  "fields": [
   {
    "fieldname": "bot_token",
-   "fieldtype": "Password",
+   "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Bot Token",
    "reqd": 1
@@ -42,7 +42,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-08-02 19:44:39.876155",
+ "modified": "2026-08-05 12:10:37.264165",
  "modified_by": "Administrator",
  "module": "SkillSprint",
  "name": "Telegram",
