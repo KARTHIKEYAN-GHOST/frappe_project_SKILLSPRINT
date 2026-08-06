@@ -25,7 +25,11 @@
    "width": "Half"
   },
   {
-   "chart": "Result Chart",
+   "chart": "Participant History",
+   "width": "Half"
+  },
+  {
+   "chart": "Pass vs Fail",
    "width": "Half"
   }
  ],
@@ -36,7 +40,7 @@
  "idx": 0,
  "is_default": 1,
  "is_standard": 1,
- "modified": "2026-07-28 11:24:58.278336",
+ "modified": "2026-08-05 18:25:20.280429",
  "modified_by": "Administrator",
  "module": "SkillSprint",
  "name": "SkillSprint",

@@ -17,10 +17,10 @@ class ParticipantSubmission(Document):
         if (
             not self.is_new()
             and self.get_doc_before_save()
-            and self.get_doc_before_save().stage == "Released"
+            and self.get_doc_before_save().stage == "Completed"
             ):
             frappe.throw(
-                "Released submissions cannot be modified."
+                "Completed submissions cannot be modified."
             )
 
         self.validate_participant()
