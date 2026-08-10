@@ -18,11 +18,6 @@ class Challenge(Document):
 
     def on_update(self):
 
-        if (self.status == "Published"):
-            frappe.throw(
-                "The Challenge is already published. So, Modification is not allowed."
-            )
-
         if (self.status == "Published" and self.has_value_changed("status")):
             create_result_notifications(self)
     

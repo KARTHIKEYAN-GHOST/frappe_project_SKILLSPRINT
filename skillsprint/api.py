@@ -103,9 +103,6 @@ def submit_challenge(challenge, answers):
 @frappe.whitelist()
 def submit_evaluation(submission, marks):
 
-    if frappe.session.user == "Guest":
-        frappe.throw("Please login first.")
-
     evaluator = frappe.db.exists("Evaluator", {"evaluator": frappe.session.user})
 
     if not evaluator:
@@ -155,83 +152,3 @@ def submit_evaluation(submission, marks):
     assignment_doc.save(ignore_permissions=True)
 
     return {"success": True, "message": "Evaluation submitted successfully."}
-
-
-@frappe.whitelist(allow_guest=True)
-def telegram_webhook():
-
-    data = json.loads(frappe.request.data or "{}")
-
-    if "message" not in data:
-        return "ok"
-
-    message = data["message"]
-
-    chat_id = message["chat"]["id"]
-
-    text = message.get("text", "").strip()
-
-    from skillsprint.utils.telegram import (
-        get_settings,
-        send_message
-    )
-
-    settings = get_settings()
-
-    if not settings:
-        return "ok"
-
-    # User pressed /start
-    if text == "/start":
-
-        send_message(
-            chat_id,
-            (
-                "Welcome to SkillSprint!\n\n"
-                "Please send your registered email address "
-                "to connect your Telegram account."
-            )
-        )
-
-        return "ok"
-
-    participant_name = frappe.db.exists(
-        "Participant",
-        {
-            "email": text
-        }
-    )
-
-    if not participant_name:
-
-        send_message(
-            chat_id,
-            (
-                "Email not found.\n"
-                "Please send the same email you used "
-                "during SkillSprint registration."
-            )
-        )
-
-        return "ok"
-
-    participant = frappe.get_doc(
-        "Participant",
-        participant_name
-    )
-
-    participant.telegram_id = str(chat_id)
-
-    participant.telegram_connected = 1
-
-    participant.save(ignore_permissions=True)
-
-    send_message(
-        chat_id,
-        (
-            "Telegram connected successfully!\n\n"
-            "You will now receive SkillSprint result notifications here."
-        )
-    )
-
-    return "ok"

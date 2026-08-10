@@ -10,6 +10,27 @@
         <p class="lead">
             Campus Challenge Management Platform
         </p>
+        <h3 class="mb-3">
+        Available Challenges
+    </h3>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Challenge</th>
+                <th>Start</th>
+                <th>End</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for challenge in open_challenges %}
+            <tr>
+                <td>{{ challenge.challenge_name }}</td>
+                <td>{{ challenge.start_date }}</td>
+                <td>{{ challenge.end_date }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
         <hr>
             <a class="btn btn-success btn-lg"
                href="/choose_role">

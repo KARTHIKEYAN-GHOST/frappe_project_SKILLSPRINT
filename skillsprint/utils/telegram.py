@@ -26,6 +26,7 @@ def send_message(chat_id, message):
         f"https://api.telegram.org/bot"
         f"{settings['token']}/sendMessage"
     )
+    print(url)
 
     try:
 

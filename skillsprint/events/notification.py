@@ -40,7 +40,12 @@ def after_notification(doc, method):
         "Congratulations and thank you for participating!"
     )
 
-    send_message(
-        doc.custom_telegram_id,
-        message
-    )
+    # send_message(
+    #     doc.custom_telegram_id,
+    #     message
+    # )
+    
+    enqueue_send_message(doc.custom_telegram_id, message)
+
+def enqueue_send_message(id, message):
+    frappe.enqueue(send_message, chat_id=id, message  = message )
