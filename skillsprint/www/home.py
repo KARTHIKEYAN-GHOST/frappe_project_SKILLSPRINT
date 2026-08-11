@@ -3,18 +3,13 @@ import frappe
 
 def get_context(context):
 
-    context.open_challenges = frappe.get_all(
-        "Challenge",
-        filters={
-            "status": "Open"
-        },
-        fields=[
-            "name",
-            "challenge_name",
-            "start_date",
-            "end_date"
-        ]
-    )
+    context.open_challenges = frappe.db.sql("""
+        SELECT name, challenge_name, start_date, end_date
+        FROM `tabChallenge`
+        WHERE status = %s""",
+        ("Open",),
+        as_dict=True
+        )
 
     evaluator = frappe.db.exists(
             "Evaluator",

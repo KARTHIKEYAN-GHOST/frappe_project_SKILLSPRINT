@@ -22,17 +22,14 @@ def get_context(context):
 
     context.challenge = challenge
 
-    leaderboard = frappe.get_all(
-        "Participant Submission",
-        filters={
-            "challenge": challenge.name
-        },
-        fields=[
-            "participant",
-            "total_score"
-        ],
-        order_by="total_score desc, modified asc"
-    )
+    leaderboard = frappe.db.sql("""
+        SELECT participant, total_score
+        FROM `tabParticipant Submission`
+        WHERE challenge = %s
+        ORDER BY total_score DESC, modified ASC""",
+        (challenge.name,),
+        as_dict=True
+        )
 
     for index, row in enumerate(leaderboard, start=1):
 

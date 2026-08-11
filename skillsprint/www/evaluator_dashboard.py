@@ -31,17 +31,13 @@ def get_context(context):
 
     context.evaluator = frappe.get_doc("Evaluator", evaluator)
 
-    assignments = frappe.get_all(
-        "Evaluation Assignment",
-        filters={
-            "evaluator": evaluator
-        },
-        fields=[
-            "name",
-            "submission",
-            "status"
-        ]
-    )
+    assignments = frappe.db.sql("""
+        SELECT name, submission, status
+        From `tabEvaluation Assignment`
+        WHERE evaluator = %s""",
+        (evaluator,),
+        as_dict=True
+        )
 
     evaluation_list = []
 

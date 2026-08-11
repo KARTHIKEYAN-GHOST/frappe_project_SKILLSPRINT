@@ -6,15 +6,11 @@ def update_challenge_status():
 
     current_date = getdate(today())
 
-    challenges = frappe.get_all(
-        "Challenge",
-        fields=[
-            "name",
-            "status",
-            "start_date",
-            "end_date"
-        ]
-    )
+    challenges = frappe.db.sql("""
+        SELECT name, status, start_date, end_date
+        FROM `tabChallenge`""",
+        as_dict=True
+        )
 
     for row in challenges:
 

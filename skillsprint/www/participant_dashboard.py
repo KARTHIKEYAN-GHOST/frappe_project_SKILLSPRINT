@@ -36,32 +36,22 @@ def get_context(context):
 
     context.participant = participant
 
-    context.open_challenges = frappe.get_all(
-        "Challenge",
-        filters={
-            "status": "Open"
-        },
-        fields=[
-            "name",
-            "challenge_name",
-            "start_date",
-            "end_date"
-        ]
-    )
+    context.open_challenges = frappe.db.sql("""
+        SELECT name, challenge_name, start_date, end_date
+        FROM `tabChallenge`
+        WHERE status = %s""",
+        ("Open",),
+        as_dict=True
+        )
 
-    submissions = frappe.get_all(
-        "Participant Submission",
-        filters={
-            "participant": participant.name
-        },
-        fields=[
-            "name",
-            "challenge",
-            "stage",
-            "total_score"
-        ],
-        order_by="creation desc"
-    )
+    submissions = frappe.db.sql("""
+        SELECT name, challenge, stage, total_score
+        FROM `tabParticipant Submission`
+        WHERE participant = %s
+        ORDER BY creation DESC""",
+        (participant.name,),
+        as_dict=True
+        )
 
     for row in submissions:
 
@@ -76,19 +66,18 @@ def get_context(context):
 
     results = []
 
-    all_submissions = frappe.get_all(
-        "Participant Submission",
-        filters={
-            "participant": participant.name
-        },
-        fields=[
-            "name",
-            "challenge",
-            "total_score",
-            "stage"
-        ],
-        order_by="creation desc"
-    )
+    all_submissions = frappe.db.sql("""
+        SELECT ps.name, ps.challenge, c.challenge_name, ps.total_score, ps.stage
+        FROM `tabParticipant Submission` ps
+        INNER JOIN `tabChallenge` c
+            ON c.name = ps.challenge
+        WHERE ps.participant = %s
+        AND c.status = %s
+        ORDER BY ps.creation DESC""",
+        (participant.name, "Published"),
+        as_dict=True
+        )
+
 
     for row in all_submissions:
 
@@ -113,19 +102,12 @@ def get_context(context):
 
     context.results = results
 
-    context.published_challenges = frappe.get_all(
-
-        "Challenge",
-
-        filters={
-            "status": "Published"
-        },
-
-        fields=[
-            "name",
-            "challenge_name"
-        ]
-
-    )
+    context.published_challenges = frappe.db.sql("""
+        SELECT name, challenge_name
+        FROM `tabChallenge`
+        WHERE status = %s""",
+        ("Published",),
+        as_dict=True
+        )
 
     return context

@@ -65,13 +65,12 @@ class Challenge(Document):
         if self.status != "Published":
             return
 
-        submissions = frappe.get_all(
-            "Participant Submission",
-            filters={
-                "challenge": self.name
-            },
-            fields=["name", "stage"]
-        )
+        submissions = frappe.db.sql("""
+            SELECT name, stage
+            FROM `tabParticipant Submission`
+            WHERE challenge = %s""",
+            (self.name,), as_dict= True
+            )
 
         if not submissions:
             frappe.throw(

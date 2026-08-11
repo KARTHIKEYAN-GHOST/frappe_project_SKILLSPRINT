@@ -3,26 +3,17 @@ import frappe
 
 def create_result_notifications(challenge):
 
-    participants = frappe.db.sql(
-        """
-        SELECT
-            ps.participant,
-            ps.total_score,
-            p.user
-        FROM
-            `tabParticipant Submission` ps
-        INNER JOIN
-            `tabParticipant` p
-        ON
-            ps.participant = p.name
-        WHERE
-            ps.challenge = %(challenge)s
-        """,
-        {
-            "challenge": challenge.name
-        },
+    participants = frappe.db.sql("""
+        SELECT ps.participant, ps.total_score, p.user
+        FROM `tabParticipant Submission` ps
+            INNER JOIN
+                `tabParticipant` p
+            ON
+                ps.participant = p.name
+        WHERE ps.challenge = %(challenge)s""",
+        {"challenge": challenge.name},
         as_dict=True,
-    )
+        )
 
     for row in participants:
 
